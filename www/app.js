@@ -9,7 +9,7 @@ const DB={async init(){const s=window.Capacitor&&Capacitor.Plugins.CapacitorSQLi
  await s.execute({database:'vakit',statements:'CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY,v TEXT);'})},
  async set(k,v){if(this.ls)return localStorage.setItem(k,JSON.stringify(v));await this.s.run({database:'vakit',statement:'INSERT OR REPLACE INTO kv VALUES(?,?)',values:[k,JSON.stringify(v)]})},
  async get(k,d){let r;if(this.ls)r=localStorage.getItem(k);else{const q=await this.s.query({database:'vakit',statement:'SELECT v FROM kv WHERE k=?',values:[k]});r=q.values&&q.values[0]&&q.values[0].v}return r?JSON.parse(r):d}};
-let S={manevi:{dua:[],hadis:[],nur:[]},ilce:null,veri:{},son:null,ay:new Date(),ayar:{kd:45,fs:20,koyu:false,n:{vakit:true,istiva:true,kusluk:true,bitis:true}}},V=null,H=null;
+let S={kus:{},manevi:{dua:[],hadis:[],nur:[]},ilce:null,veri:{},son:null,ay:new Date(),ayar:{kd:45,fs:20,koyu:false,n:{vakit:true,istiva:true,kusluk:true,bitis:true}}},V=null,H=null;
 const iso=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
 const gun=k=>S.veri.gunler&&S.veri.gunler[k];
 const hms=s=>{s=Math.max(0,s);return P(Math.floor(s/3600))+':'+P(Math.floor(s%3600/60))+':'+P(s%60)};
@@ -31,18 +31,18 @@ async function ilceYukle(){const l=await liste(CFG.ilceler($('il').value));$('il
 function ciz(){const n=new Date();V=gun(iso(n));H=V?Engine.hesapla(V,S.ayar.kd):null;
  $('yer').textContent=S.ilce?'📍 '+S.ilce.il+' / '+S.ilce.ad:'Ayarlardan konum seçin';$('secili').textContent=S.ilce?'Seçili: '+S.ilce.il+' / '+S.ilce.ad:'Henüz konum seçilmedi';
  $('tar').textContent=n.toLocaleDateString('tr-TR',{dateStyle:'full'})+' • '+hicri(n);
- $('kaynak').innerHTML='Diyanet vakitleri; EzanVakti (üçüncü taraf) hizmetinden alınır, cihazda saklanır, değiştirilmez. Resmî Diyanet servisi değildir.<br>Son güncelleme: '+(S.son?new Date(S.son).toLocaleString('tr-TR'):'—');
+ $('sonG').textContent='Son güncelleme: '+(S.son?new Date(S.son).toLocaleString('tr-TR'):'—');
  const ks=Object.keys(S.veri.gunler||{}).sort(),son=ks[ks.length-1];let u='';
  if(!V)u='Bugüne ait kayıtlı veri yok. İnternetle Ayarlar’dan vakitleri indirin.';
  else if(son){const k=Math.ceil((new Date(son+'T23:59:59')-n)/864e5);if(k<=3)u=k<=0?'Veri bugün bitiyor. Yenileyin.':'Veri '+k+' gün sonra bitiyor. İnternet açıkken yenileyin.'}
- $('uyari').innerHTML=u?`<div class="uy">⚠️ ${u}</div>`:'';maneviCiz();if(!V)return;
+ $('uyari').innerHTML=u?`<div class="uy">⚠️ ${u}</div>`:'';maneviCiz();kusCiz();if(!V)return;
  const nm=n.getHours()*60+n.getMinutes(),sira=Object.keys(ISIM).find(a=>Engine.toMin(V[a])>nm);
  $('vakitler').innerHTML=Object.keys(ISIM).map(a=>`<div class="c ${a===sira?'sira':''}">${ISIM[a]}<b>${V[a]}</b></div>`).join('');
  const t=H.kerahatSure+(H.istivaDk-H.kuslukBasDk),w=x=>(x/t*100)+'%';
  const seg=[[H.istivaDk-H.kuslukBasDk,'#2e8b57','Kuşluk<br>'+H.kuslukBas+'–'+H.kuslukBit,'Kuşluk: '+H.kuslukBas+'–'+H.kuslukBit+' ('+Engine.sureYaz(H.istivaDk-H.kuslukBasDk)+')'],[H.kerahatSure,'#d4552f','Kerahat<br>'+Engine.sureYaz(H.kerahatSure),'Kerahat: '+H.istiva+'–'+H.kerahatBitis+' ('+Engine.sureYaz(H.kerahatSure)+')']];
  $('bar').innerHTML=seg.map(s=>`<div style="width:${w(s[0])};background:${s[1]}" onclick="$('detay').textContent='${s[3]}'">${s[2]}</div>`).join('')+'<div id="mk"></div>';
  $('kChips').innerHTML=`<span>Kuşluk ${H.kuslukBas}</span><span>İstiva ${H.istiva}</span><span>Öğle ${V.ogle}</span>`;maneviCiz()}
-function tick(){const n=new Date();$('saat').textContent=n.toLocaleTimeString('tr-TR');if(!V)return;
+function tick(){const n=new Date();if(!V)return;
  const ns=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),M=a=>Engine.toMin(V[a])*60,ks=Object.keys(ISIM),i=ks.findIndex(a=>M(a)>ns);let nx,pv,ad;
  if(i<0){const tm=gun(iso(new Date(n.getTime()+864e5)));ad='İmsak';nx=tm?Engine.toMin(tm.imsak)*60+86400:null;pv=M('yatsi')}else{ad=ISIM[ks[i]];nx=M(ks[i]);pv=i?M(ks[i-1]):M('yatsi')-86400}
  if(nx){$('hAd').textContent=ad+' vaktine kalan';$('hSure').textContent=hms(nx-ns);$('hSaat').textContent=ad+' • '+Engine.fmt(nx/60);$('rg').style.strokeDashoffset=327*(1-Math.min(1,Math.max(0,(ns-pv)/(nx-pv))))}
@@ -57,18 +57,24 @@ function tick(){const n=new Date();$('saat').textContent=n.toLocaleTimeString('t
 function takvim(){const y=S.ay.getFullYear(),m=S.ay.getMonth(),bu=iso(new Date());$('ay').textContent=S.ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
  let h='<tr><th>Gün<th>İmsak<th>Güneş<th>Öğle<th>İkindi<th>Akşam<th>Yatsı<th>İstiva<th>Kerahat</tr>';
  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=y+'-'+P(m+1)+'-'+P(d),v=gun(k);
-  if(!v){h+=`<tr><td>${d}<td colspan=8 style="color:var(--mu)">veri yok</tr>`;continue}const r=Engine.hesapla(v,S.ayar.kd);
-  h+=`<tr onclick="detay('${k}')" ${k===bu?'class="sec"':''}><td>${d}<td>${v.imsak}<td>${v.gunes}<td>${v.ogle}<td>${v.ikindi}<td>${v.aksam}<td>${v.yatsi}<td>${r.istiva}<td>${r.kerahatSure} dk</tr>`}$('tb').innerHTML=h}
+  if(!v){h+=`<tr><td>${d}${S.kus[k]?' ✓':''}<td colspan=8 style="color:var(--mu)">veri yok</tr>`;continue}const r=Engine.hesapla(v,S.ayar.kd);
+  h+=`<tr onclick="detay('${k}')" ${k===bu?'class="sec"':''}><td>${d}${S.kus[k]?' ✓':''}<td>${v.imsak}<td>${v.gunes}<td>${v.ogle}<td>${v.ikindi}<td>${v.aksam}<td>${v.yatsi}<td>${r.istiva}<td>${r.kerahatSure} dk</tr>`}$('tb').innerHTML=h}
 window.detay=k=>{const v=gun(k),r=Engine.hesapla(v,S.ayar.kd),nx=gun(iso(new Date(new Date(k).getTime()+864e5)));
  const L=[['İmsak → Güneş',v.imsak,v.gunes],['Güneş → Öğle',v.gunes,v.ogle],['Öğle → İkindi',v.ogle,v.ikindi],['İkindi → Akşam',v.ikindi,v.aksam],['Akşam → Yatsı',v.aksam,v.yatsi],['Yatsı → İmsak',v.yatsi,nx?nx.imsak:v.imsak]];
  $('gun').innerHTML='<b>'+new Date(k).toLocaleDateString('tr-TR',{dateStyle:'full'})+'</b>'+L.map(x=>`<div class="row"><div>${x[0]}<small>${x[1]} – ${x[2]}</small></div><b>${dur(x[1],x[2])}</b></div>`).join('')+
  `<div class="row"><div>Kuşluk<small>${r.kuslukBas} – ${r.kuslukBit}</small></div><b>${Engine.sureYaz(r.istivaDk-r.kuslukBasDk)}</b></div><div class="row"><div>Kerahat (istiva ${r.istiva})<small>${r.istiva} – ${r.kerahatBitis}</small></div><b>${Engine.sureYaz(r.kerahatSure)}</b></div>`};
-const MT={dua:'Dua',hadis:'Hadis',nur:'Risale-i Nur'};let MI={tur:'dua',i:0,gun:true};
+const MT={dua:'Dua',hadis:'Hadis',nur:'Risale-i Nur'};let MI={tur:'dua'};
 const mListe=t=>((window.ICERIK&&ICERIK[t])||[]).concat(S.manevi[t]||[]);
 function maneviCiz(){const L=mListe(MI.tur);document.querySelectorAll('#mSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===MI.tur));
- if(!L.length){$('mMetin').textContent='Henüz içerik yok. “Ekle” ile ekleyebilirsiniz.';$('mKaynak').textContent='';$('mSil').hidden=true;return}
- if(MI.gun){const d=new Date();MI.i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
- MI.i=((MI.i%L.length)+L.length)%L.length;const x=L[MI.i];$('mMetin').textContent=x.t;$('mKaynak').textContent=x.k?'— '+x.k:'';$('mSil').hidden=!(S.manevi[MI.tur]||[]).includes(x)}
+ if(!L.length){$('mMetin').textContent='Henüz içerik yok. Ayarlar’dan ekleyebilirsiniz.';$('mKaynak').textContent='';return}
+ const d=new Date(),x=L[Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%L.length];$('mMetin').textContent=x.t;$('mKaynak').textContent=x.k?'— '+x.k:''}
+function mAyarCiz(){const bx=$('mListe');bx.textContent='';['dua','hadis','nur'].forEach(t=>(S.manevi[t]||[]).forEach((x,j)=>{const r=document.createElement('div');r.className='row';const d=document.createElement('div'),sm=document.createElement('small'),p=document.createElement('span');
+ sm.textContent=MT[t];p.textContent=x.t.length>70?x.t.slice(0,70)+'…':x.t;d.append(sm,p);const b=document.createElement('button');b.className='sil';b.textContent='Sil';
+ b.onclick=()=>{if(confirm('Bu kayıt silinsin mi?')){S.manevi[t].splice(j,1);DB.set('manevi',S.manevi);mAyarCiz();maneviCiz()}};r.append(d,b);bx.append(r)}));
+ if(!bx.children.length)bx.textContent='Henüz elle eklenmiş kayıt yok.'}
+function kusCiz(){const k=iso(new Date()),y=!!S.kus[k],d0=Date.now(),b=$('kKil');b.textContent=y?'✓ Bugün kılındı (geri almak için dokunun)':'Bugün kuşluk namazını kıldım';b.classList.toggle('yap',y);
+ let w=0,a=0,i=y?0:1;for(let q=0;q<7;q++)if(S.kus[iso(new Date(d0-q*864e5))])w++;while(S.kus[iso(new Date(d0-i*864e5))]){a++;i++}
+ $('kIst').innerHTML='<span>Art arda '+a+' gün</span><span>Son 7 günde '+w+' gün</span>'}
 async function planla(){if(!LN||!S.veri.gunler)return;try{const p=await LN.requestPermission();if(p.display!=='granted')return;
  const q=await LN.getPending();if(q.notifications.length)await LN.cancel(q);const n=S.ayar.n,L=[];let id=1;const now=Date.now();
  for(let i=0;i<7;i++){const dt=new Date();dt.setDate(dt.getDate()+i);const v=gun(iso(dt));if(!v)continue;const r=Engine.hesapla(v,S.ayar.kd);
@@ -87,17 +93,16 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
 $('onc').onclick=()=>{S.ay.setMonth(S.ay.getMonth()-1);takvim()};$('snr').onclick=()=>{S.ay.setMonth(S.ay.getMonth()+1);takvim()};
 $('il').onchange=()=>ilceYukle().catch(()=>{});
 $('indir').onclick=()=>{const i=$('ilce');indir(i.value?{id:i.value,ad:i.selectedOptions[0].text,il:$('il').selectedOptions[0].text,ilId:$('il').value}:S.ilce)};
-$('bil').onclick=async()=>{await planla();$('durum').textContent='Bildirimler yeniden planlandı'};
+$('bil').onclick=async()=>{await planla();$('bilDurum').textContent='Bildirimler yeniden planlandı'};
 [['nVakit','vakit'],['nIstiva','istiva'],['nKusluk','kusluk'],['nBitis','bitis']].forEach(x=>$(x[0]).onchange=e=>{S.ayar.n[x[1]]=e.target.checked;kaydet();planla()});
 document.querySelectorAll('#sFs button').forEach(b=>b.onclick=()=>{S.ayar.fs=+b.dataset.v;kaydet()});
 document.querySelectorAll('#sTema button').forEach(b=>b.onclick=()=>{S.ayar.koyu=b.dataset.v==='1';kaydet()});
 $('kdE').onclick=()=>{S.ayar.kd=Math.max(0,S.ayar.kd-5);kaydet();planla()};$('kdA').onclick=()=>{S.ayar.kd=Math.min(90,S.ayar.kd+5);kaydet();planla()};
-document.querySelectorAll('#mSeg button').forEach(b=>b.onclick=()=>{MI={tur:b.dataset.v,i:0,gun:true};maneviCiz()});
-$('mSon').onclick=()=>{MI.gun=false;MI.i++;maneviCiz()};$('mEkle').onclick=()=>{$('mT').value=MI.tur;$('mForm').hidden=!$('mForm').hidden};
+document.querySelectorAll('#mSeg button').forEach(b=>b.onclick=()=>{MI.tur=b.dataset.v;maneviCiz()});
 $('mKaydet').onclick=()=>{const t=$('mM').value.trim();if(!t)return;const tur=$('mT').value;S.manevi[tur].push({t,k:$('mK').value.trim()});DB.set('manevi',S.manevi);
- $('mM').value='';$('mK').value='';$('mForm').hidden=true;MI={tur,i:mListe(tur).length-1,gun:false};maneviCiz()};
-$('mSil').onclick=()=>{const x=mListe(MI.tur)[MI.i],u=S.manevi[MI.tur],j=u.indexOf(x);if(j>=0&&confirm('Bu kayıt silinsin mi?')){u.splice(j,1);DB.set('manevi',S.manevi);MI.gun=true;maneviCiz()}};
+ $('mM').value='';$('mK').value='';$('mDurum').textContent='Kaydedildi';mAyarCiz();maneviCiz()};
+$('kKil').onclick=()=>{const k=iso(new Date());if(S.kus[k])delete S.kus[k];else S.kus[k]=true;DB.set('kus',S.kus);kusCiz()};
 (async()=>{await DB.init();S.ilce=await DB.get('ilce',null);S.veri=await DB.get('veri',{});S.son=await DB.get('son',null);
- S.ayar=Object.assign(S.ayar,await DB.get('ayar',{}));S.manevi=Object.assign(S.manevi,await DB.get('manevi',{}));
+ S.ayar=Object.assign(S.ayar,await DB.get('ayar',{}));S.manevi=Object.assign(S.manevi,await DB.get('manevi',{}));S.kus=await DB.get('kus',{});mAyarCiz();
  uygula();ciz();tick();setInterval(tick,1000);setInterval(ciz,30000);
  await illeriYukle();if(navigator.onLine&&S.ilce)indir(S.ilce);planla()})();

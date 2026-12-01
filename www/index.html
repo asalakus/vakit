@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ömer Faruk’un Namaz Vakti Uygulaması</title><style>
+<title>Namaz Vaktim</title><style>
 :root{--g:#0d3b2e;--g2:#14624b;--t:#1a8f8a;--k:#f4efdf;--a:#c9a227;--l:#d9ebdc;--r:#d4552f;--tx:#14251f;--cd:#fffdf5;--mu:#5c6b63;--sh:0 4px 14px rgba(13,59,46,.12)}
 body.koyu{--k:#0a1c17;--cd:#122b25;--tx:#eef3e8;--l:#1f4a3d;--mu:#9fb5aa;--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -47,34 +47,35 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-siz
 header{position:relative;overflow:hidden}header>*{position:relative;z-index:1}header>.cami{position:absolute;z-index:0;right:0;bottom:0;height:92%;width:auto;max-width:100%;color:#fff;opacity:.16}
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%230d3b2e' stroke-opacity='.07'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
 body.koyu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}
+.kb{width:100%;min-height:52px;margin-top:14px;border-radius:14px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:600}.kb.yap{background:#fff;color:var(--g)}.sil{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--l);background:var(--cd);color:var(--r);font:inherit}
 </style></head><body>
-<header><svg class="cami" viewBox="0 0 400 110" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="currentColor"><rect x="0" y="100" width="400" height="10"/><path d="M140 100V80a60 60 0 0 1 120 0v20z"/><rect x="199" y="6" width="2" height="14"/><path d="M205 1a6 6 0 1 0 0 12a5 5 0 1 1 0-12z"/><path d="M96 100a32 32 0 0 1 64 0z"/><path d="M240 100a32 32 0 0 1 64 0z"/><rect x="50" y="34" width="10" height="66"/><path d="M48 34l7-24 7 24z"/><rect x="46" y="52" width="18" height="4"/><rect x="340" y="34" width="10" height="66"/><path d="M338 34l7-24 7 24z"/><rect x="336" y="52" width="18" height="4"/></g></svg><h1>Ömer Faruk’un Namaz Vakti Uygulaması</h1><div id="saat"></div><small id="yer">Konum seçilmedi</small><small id="tar"></small></header>
+<header><svg class="cami" viewBox="0 0 400 110" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="currentColor"><rect x="0" y="100" width="400" height="10"/><path d="M140 100V80a60 60 0 0 1 120 0v20z"/><rect x="199" y="6" width="2" height="14"/><path d="M205 1a6 6 0 1 0 0 12a5 5 0 1 1 0-12z"/><path d="M96 100a32 32 0 0 1 64 0z"/><path d="M240 100a32 32 0 0 1 64 0z"/><rect x="50" y="34" width="10" height="66"/><path d="M48 34l7-24 7 24z"/><rect x="46" y="52" width="18" height="4"/><rect x="340" y="34" width="10" height="66"/><path d="M338 34l7-24 7 24z"/><rect x="336" y="52" width="18" height="4"/></g></svg><small id="yer">Konum seçilmedi</small><small id="tar"></small></header>
 <main>
 <section id="bugun" class="on"><div id="uyari"></div>
 <div class="card hero"><svg viewBox="0 0 120 120"><circle class="ring" cx="60" cy="60" r="52" stroke="var(--l)"/><circle class="ring" id="rg" cx="60" cy="60" r="52" stroke="var(--a)" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg><div><span id="hAd">Sıradaki vakit</span><b id="hSure">--:--:--</b><span id="hSaat"></span></div></div>
 <div class="grid" id="vakitler"></div>
-<div class="card kp" id="kp" data-st="bek"><h3>Kuşluk vakti</h3><div id="kDurum">Hesaplanıyor</div><div id="kSayac">--:--:--</div><div id="kEtiket"></div><div class="pb"><i id="kPb"></i></div><div class="chips" id="kChips"></div></div>
+<div class="card kp" id="kp" data-st="bek"><h3>Kuşluk vakti</h3><div id="kDurum">Hesaplanıyor</div><div id="kSayac">--:--:--</div><div id="kEtiket"></div><div class="pb"><i id="kPb"></i></div><div class="chips" id="kChips"></div><button class="kb" id="kKil">Bugün kuşluk namazını kıldım</button><div class="chips" id="kIst" style="margin-top:10px"></div></div>
 <div class="card"><h3>Günlük zaman çizelgesi</h3><div class="bar" id="bar"></div><div id="detay" style="font-size:.8em;color:var(--mu)">Bir bölüme dokunun</div></div><div class="card" id="manevi"><h3>Manevi köşe</h3><div class="seg" id="mSeg"><button data-v="dua">Dua</button><button data-v="hadis">Hadis</button><button data-v="nur">Risale-i Nur</button></div>
 <p id="mMetin" style="line-height:1.6;margin:14px 0 6px"></p><div id="mKaynak" style="color:var(--mu);font-size:.8em"></div>
-<div class="mini" style="margin-top:12px"><button id="mSon">Sonraki</button><button id="mEkle">Ekle</button><button id="mSil" hidden>Sil</button></div>
-<div id="mForm" hidden style="margin-top:12px"><select id="mT"><option value="dua">Dua</option><option value="hadis">Hadis</option><option value="nur">Risale-i Nur</option></select>
-<textarea id="mM" rows="4" placeholder="Metin"></textarea><input type="text" id="mK" placeholder="Kaynak (örn. eser, bölüm)"><button class="b" id="mKaydet">Kaydet</button></div></div>
+</div>
 </section>
 <section id="takvim"><div class="mini"><button id="onc">‹ Önceki</button><button id="snr">Sonraki ›</button></div>
 <h2 id="ay" style="text-align:center"></h2><div class="card scroll"><table id="tb"></table></div><div class="card" id="gun">Ayrıntı için bir güne dokunun</div></section>
 <section id="ayar">
-<div class="card"><h3>Konum</h3><div id="secili" style="margin-bottom:6px"></div><select id="il"></select><select id="ilce"></select><button class="b" id="indir">Vakitleri indir / güncelle</button><div id="durum" style="font-size:.8em;margin-top:6px"></div></div>
+<div class="card"><h3>Konum</h3><div id="secili" style="margin-bottom:6px"></div><select id="il"></select><select id="ilce"></select><button class="b" id="indir">Vakitleri indir / güncelle</button><div id="durum" style="font-size:.8em;margin-top:6px"></div><div id="sonG" style="font-size:.8em;color:var(--mu);margin-top:4px"></div></div>
 <div class="card"><h3>Bildirimler</h3>
 <div class="row"><div>Vakit girince<small>Altı vaktin her biri</small></div><label class="sw"><input type="checkbox" id="nVakit"><i></i></label></div>
 <div class="row"><div>İstiva uyarısı<small>Kerahattan 10 dk önce</small></div><label class="sw"><input type="checkbox" id="nIstiva"><i></i></label></div>
 <div class="row"><div>Kuşluk başlangıcı<small>Namaz vakti girince</small></div><label class="sw"><input type="checkbox" id="nKusluk"><i></i></label></div>
 <div class="row"><div>Kerahat bitişi<small>Öğle vakti girince</small></div><label class="sw"><input type="checkbox" id="nBitis"><i></i></label></div>
-<button class="b" id="bil">Bildirimleri yeniden planla</button></div>
+<button class="b" id="bil">Bildirimleri yeniden planla</button><div id="bilDurum" style="font-size:.8em;margin-top:6px"></div></div>
 <div class="card"><h3>Görünüm</h3>
 <div class="row"><div>Yazı boyutu</div><div class="seg" id="sFs"><button data-v="16">Küçük</button><button data-v="20">Orta</button><button data-v="25">Büyük</button></div></div>
 <div class="row"><div>Tema</div><div class="seg" id="sTema"><button data-v="0">Açık</button><button data-v="1">Koyu</button></div></div>
 <div class="row"><div>Kuşluk başlangıcı<small>Güneşten sonra</small></div><div class="step"><button id="kdE">−</button><b id="kdV">45</b><button id="kdA">+</button></div></div></div>
-<div class="card"><h3>Veri kaynağı</h3><div id="kaynak" style="font-size:.85em;line-height:1.5"></div></div></section>
+<div class="card"><h3>Manevi içerik ekle</h3><select id="mT"><option value="dua">Dua</option><option value="hadis">Hadis</option><option value="nur">Risale-i Nur</option></select>
+<textarea id="mM" rows="4" placeholder="Metin"></textarea><input type="text" id="mK" placeholder="Kaynak (örn. eser, bölüm)"><button class="b" id="mKaydet">Kaydet</button><div id="mDurum" style="font-size:.8em;margin-top:6px"></div>
+<h3 style="margin-top:16px">Eklediklerim</h3><div id="mListe"></div></div></section>
 </main>
 <nav><button data-s="bugun" class="on"><span>🕌</span>Bugün</button><button data-s="takvim"><span>📅</span>Takvim</button><button data-s="ayar"><span>⚙️</span>Ayarlar</button></nav>
 <script src="engine.js"></script><script src="icerik.js"></script><script src="app.js"></script></body></html>
