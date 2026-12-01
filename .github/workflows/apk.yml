@@ -12,9 +12,20 @@ jobs:
       - run: npm install && npm test
       - run: npx cap add android
       - run: |
+          test -d resources/icons || { echo "HATA: resources klasoru depoda yok"; exit 1; }
+          python3 -c "import PIL" || pip install --break-system-packages pillow
+          R=android/app/src/main/res
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp resources/icons/$d/*.png $R/mipmap-$d/; done
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0D3B2E</color>\n</resources>\n' > $R/values/ic_launcher_background.xml
+          mkdir -p $R/mipmap-anydpi-v26
+          for n in ic_launcher ic_launcher_round; do printf '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n<background android:drawable="@color/ic_launcher_background"/>\n<foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n' > $R/mipmap-anydpi-v26/$n.xml; done
+          python3 resources/fix-splash.py
+      - run: |
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/></manifest>#' $M
           npx cap sync android
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
-        with: {name: Vakit-APK, path: android/app/build/outputs/apk/debug/app-debug.apk}
+        with:
+          name: Vakit-APK-${{ github.run_number }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
