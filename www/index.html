@@ -1,46 +1,80 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vakit ve Kuşluk</title><style>
-:root{--g:#0d3b2e;--t:#1a8f8a;--k:#f6f0dc;--a:#c9a227;--l:#cfe8d5;--r:#c4472b;--tx:#13251f;--cd:#fffdf4}
-body.koyu{--k:#0b1f1a;--cd:#12302a;--tx:#eef3e8;--l:#1d4a3c}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Noto Serif',serif;background:var(--k);color:var(--tx);font-size:var(--fs,20px)}
-header{background:var(--g);color:#fff;padding:16px 20px;border-bottom:4px solid var(--a)}
-header h1{margin:0;font-size:1.1em}header small{opacity:.85;display:block;margin-top:4px}
-#saat{font-size:2em;font-weight:bold}
-nav{display:flex;background:var(--g)}nav button{flex:1;min-height:56px;font:inherit;color:#fff;background:none;border:0;border-top:3px solid transparent}
-nav button.on{border-top-color:var(--a);background:#14513f}
-main{padding:16px;max-width:1100px;margin:auto}section{display:none}section.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.c{background:var(--cd);border:2px solid var(--l);border-radius:12px;padding:14px;text-align:center}
-.c b{display:block;font-size:1.5em}.c.sira{border-color:var(--a);background:#fff4c9;color:#13251f}
-.box{background:var(--cd);border:2px solid var(--t);border-radius:14px;padding:16px;margin:16px 0}
-.bar{display:flex;height:48px;border-radius:8px;overflow:hidden;margin:12px 0;border:2px solid var(--g)}
-.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7em;cursor:pointer}
-button.b,input,select{font:inherit;min-height:52px;padding:8px 14px;margin:4px 0;border-radius:10px;border:2px solid var(--t);background:var(--cd);color:var(--tx);width:100%}
-button.b{background:var(--g);color:#fff}
-table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--l);text-align:center}tr{cursor:pointer}
-.uy{background:#ffe9b0;color:#4a3500;padding:10px;border-radius:8px;margin:8px 0}
+<title>Ömer Faruk’un Namaz Vakti Uygulaması</title><style>
+:root{--g:#0d3b2e;--g2:#14624b;--t:#1a8f8a;--k:#f4efdf;--a:#c9a227;--l:#d9ebdc;--r:#d4552f;--tx:#14251f;--cd:#fffdf5;--mu:#5c6b63;--sh:0 4px 14px rgba(13,59,46,.12)}
+body.koyu{--k:#0a1c17;--cd:#122b25;--tx:#eef3e8;--l:#1f4a3d;--mu:#9fb5aa;--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:var(--k);color:var(--tx);font-size:var(--fs,20px);padding-bottom:96px}
+header{background:linear-gradient(135deg,var(--g),var(--g2) 60%,var(--t));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:.8em;letter-spacing:.3px;opacity:.9;font-weight:600}
+#saat{font-size:2.4em;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+header small{display:block;opacity:.85;font-size:.7em;line-height:1.5}
+main{padding:14px;max-width:900px;margin:auto}section{display:none}section.on{display:block;animation:f .25s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--cd);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--sh);border:1px solid var(--l)}
+.card h3{margin:0 0 12px;font-size:.9em;color:var(--mu);text-transform:uppercase;letter-spacing:.8px}
+.hero{display:flex;align-items:center;gap:16px}.hero svg{flex:none;width:112px;height:112px}
+.ring{fill:none;stroke-width:9}.hero b{font-size:1.5em;display:block;font-variant-numeric:tabular-nums}.hero span{color:var(--mu);font-size:.8em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.c{background:var(--cd);border:1px solid var(--l);border-radius:16px;padding:12px 6px;text-align:center;font-size:.75em;color:var(--mu);box-shadow:var(--sh)}
+.c b{display:block;font-size:1.6em;color:var(--tx);margin-top:4px;font-variant-numeric:tabular-nums}
+.c.sira{background:linear-gradient(160deg,#f3d86a,var(--a));color:#3b2d00;border:0}.c.sira b{color:#2a1f00}
+.kp{text-align:center;color:#fff;border:0;background:linear-gradient(150deg,var(--g),var(--t))}
+.kp[data-st=ker]{background:linear-gradient(150deg,#8a2d12,var(--r))}.kp[data-st=bit]{background:linear-gradient(150deg,#444,#777)}.kp[data-st=bek]{background:linear-gradient(150deg,#7a5f0a,var(--a))}
+.kp h3{color:rgba(255,255,255,.85)}#kSayac{font-size:2.6em;font-weight:700;font-variant-numeric:tabular-nums}
+.pb{height:12px;background:rgba(255,255,255,.28);border-radius:8px;overflow:hidden;margin:12px 0}.pb i{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width 1s linear}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:.72em}.chips span{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px}
+.bar{position:relative;display:flex;height:46px;border-radius:12px;overflow:hidden;margin:14px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65em;text-align:center}
+#mk{position:absolute;top:-4px;bottom:-4px;width:4px;background:#fff;box-shadow:0 0 0 2px var(--g);border-radius:2px;left:0}
+.uy{background:#ffe3a3;color:#4a3500;padding:12px 14px;border-radius:14px;margin-bottom:14px;font-size:.85em}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.7em;font-variant-numeric:tabular-nums;min-width:560px}
+th,td{padding:10px 5px;text-align:center;border-bottom:1px solid var(--l);white-space:nowrap}th{color:var(--mu);font-weight:600;position:sticky;top:0;background:var(--cd)}
+tr.sec td{background:var(--l);font-weight:700}tr.bg td{border-left:0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--l);gap:10px}.row:last-child{border:0}
+.row small{display:block;color:var(--mu);font-size:.7em}
+.sw{position:relative;width:54px;height:32px;flex:none}.sw input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2}
+.sw i{position:absolute;inset:0;background:#b8c4bd;border-radius:20px;transition:.2s}.sw i:after{content:"";position:absolute;width:26px;height:26px;top:3px;left:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0004}
+.sw input:checked+i{background:var(--t)}.sw input:checked+i:after{left:25px}
+.seg{display:flex;background:var(--l);border-radius:14px;padding:4px;gap:4px}.seg button{border:0;background:none;color:var(--tx);font:inherit;font-size:.8em;padding:10px 14px;border-radius:11px;min-height:44px}.seg button.on{background:var(--g);color:#fff}
+.step{display:flex;align-items:center;gap:10px}.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:1.2em}.step b{min-width:44px;text-align:center}
+select,.b{font:inherit;width:100%;min-height:52px;padding:10px 14px;margin:5px 0;border-radius:14px;border:2px solid var(--l);background:var(--cd);color:var(--tx)}
+.b{background:linear-gradient(135deg,var(--g),var(--t));color:#fff;border:0;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:.62em;padding:10px 0;min-height:64px}nav button span{display:block;font-size:1.9em;line-height:1.1}nav button.on{color:var(--g2);font-weight:700}body.koyu nav button.on{color:var(--a)}
+.zk{width:200px;height:200px;border-radius:50%;border:0;margin:10px auto;display:block;background:radial-gradient(circle at 30% 30%,var(--t),var(--g));color:#fff;font-size:3.4em;font-weight:700;box-shadow:0 8px 20px rgba(13,59,46,.35)}
+.mini{display:flex;gap:8px}.mini button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--l);background:var(--cd);color:var(--tx);font:inherit;font-size:.8em}
+[hidden]{display:none!important}textarea,input[type=text]{font:inherit;width:100%;padding:10px 14px;margin:5px 0;border-radius:14px;border:2px solid var(--l);background:var(--cd);color:var(--tx)}
+header{position:relative;overflow:hidden}header>*{position:relative;z-index:1}header>.cami{position:absolute;z-index:0;right:0;bottom:0;height:92%;width:auto;max-width:100%;color:#fff;opacity:.16}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%230d3b2e' stroke-opacity='.07'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+body.koyu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E")}
 </style></head><body>
-<header><h1>Vakit ve Kuşluk</h1><small id="yer">Konum seçilmedi</small><small id="tar"></small><div id="saat"></div></header>
-<nav><button data-s="bugun" class="on">Bugün</button><button data-s="takvim">Takvim</button><button data-s="ayar">Ayarlar</button></nav>
+<header><svg class="cami" viewBox="0 0 400 110" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="currentColor"><rect x="0" y="100" width="400" height="10"/><path d="M140 100V80a60 60 0 0 1 120 0v20z"/><rect x="199" y="6" width="2" height="14"/><path d="M205 1a6 6 0 1 0 0 12a5 5 0 1 1 0-12z"/><path d="M96 100a32 32 0 0 1 64 0z"/><path d="M240 100a32 32 0 0 1 64 0z"/><rect x="50" y="34" width="10" height="66"/><path d="M48 34l7-24 7 24z"/><rect x="46" y="52" width="18" height="4"/><rect x="340" y="34" width="10" height="66"/><path d="M338 34l7-24 7 24z"/><rect x="336" y="52" width="18" height="4"/></g></svg><h1>Ömer Faruk’un Namaz Vakti Uygulaması</h1><div id="saat"></div><small id="yer">Konum seçilmedi</small><small id="tar"></small></header>
 <main>
-<section id="bugun" class="on"><div id="uyari"></div><div class="box" id="kalan"></div><div class="grid" id="vakitler"></div>
-<div class="box"><h2>Kuşluk ve istiva</h2><div id="ist"></div><div class="bar" id="bar"></div><div id="detay"></div></div></section>
-<section id="takvim"><div style="display:flex;gap:8px"><button class="b" id="onc">‹ Önceki</button><button class="b" id="snr">Sonraki ›</button></div>
-<h2 id="ay"></h2><table id="tb"></table><div class="box" id="gun"></div></section>
+<section id="bugun" class="on"><div id="uyari"></div>
+<div class="card hero"><svg viewBox="0 0 120 120"><circle class="ring" cx="60" cy="60" r="52" stroke="var(--l)"/><circle class="ring" id="rg" cx="60" cy="60" r="52" stroke="var(--a)" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg><div><span id="hAd">Sıradaki vakit</span><b id="hSure">--:--:--</b><span id="hSaat"></span></div></div>
+<div class="grid" id="vakitler"></div>
+<div class="card kp" id="kp" data-st="bek"><h3>Kuşluk vakti</h3><div id="kDurum">Hesaplanıyor</div><div id="kSayac">--:--:--</div><div id="kEtiket"></div><div class="pb"><i id="kPb"></i></div><div class="chips" id="kChips"></div></div>
+<div class="card"><h3>Günlük zaman çizelgesi</h3><div class="bar" id="bar"></div><div id="detay" style="font-size:.8em;color:var(--mu)">Bir bölüme dokunun</div></div><div class="card" id="manevi"><h3>Manevi köşe</h3><div class="seg" id="mSeg"><button data-v="dua">Dua</button><button data-v="hadis">Hadis</button><button data-v="nur">Risale-i Nur</button></div>
+<p id="mMetin" style="line-height:1.6;margin:14px 0 6px"></p><div id="mKaynak" style="color:var(--mu);font-size:.8em"></div>
+<div class="mini" style="margin-top:12px"><button id="mSon">Sonraki</button><button id="mEkle">Ekle</button><button id="mSil" hidden>Sil</button></div>
+<div id="mForm" hidden style="margin-top:12px"><select id="mT"><option value="dua">Dua</option><option value="hadis">Hadis</option><option value="nur">Risale-i Nur</option></select>
+<textarea id="mM" rows="4" placeholder="Metin"></textarea><input type="text" id="mK" placeholder="Kaynak (örn. eser, bölüm)"><button class="b" id="mKaydet">Kaydet</button></div></div>
+</section>
+<section id="takvim"><div class="mini"><button id="onc">‹ Önceki</button><button id="snr">Sonraki ›</button></div>
+<h2 id="ay" style="text-align:center"></h2><div class="card scroll"><table id="tb"></table></div><div class="card" id="gun">Ayrıntı için bir güne dokunun</div></section>
 <section id="ayar">
-<div class="box"><h3>Konum</h3><input id="ara" placeholder="İl ara"><select id="il"></select><select id="ilce"></select>
-<button class="b" id="indir">Seç ve vakitleri indir</button><div id="durum"></div></div>
-<div class="box"><h3>Bildirimler</h3>
-<label><input type="checkbox" id="nVakit" checked style="width:auto"> Vakit girince</label><br>
-<label><input type="checkbox" id="nIstiva" checked style="width:auto"> İstiva başlamadan 10 dk önce</label><br>
-<label><input type="checkbox" id="nKusluk" checked style="width:auto"> Kuşluk vakti başlayınca</label><br>
-<label><input type="checkbox" id="nBitis" checked style="width:auto"> Kerahat bitişi</label>
+<div class="card"><h3>Konum</h3><div id="secili" style="margin-bottom:6px"></div><select id="il"></select><select id="ilce"></select><button class="b" id="indir">Vakitleri indir / güncelle</button><div id="durum" style="font-size:.8em;margin-top:6px"></div></div>
+<div class="card"><h3>Bildirimler</h3>
+<div class="row"><div>Vakit girince<small>Altı vaktin her biri</small></div><label class="sw"><input type="checkbox" id="nVakit"><i></i></label></div>
+<div class="row"><div>İstiva uyarısı<small>Kerahattan 10 dk önce</small></div><label class="sw"><input type="checkbox" id="nIstiva"><i></i></label></div>
+<div class="row"><div>Kuşluk başlangıcı<small>Namaz vakti girince</small></div><label class="sw"><input type="checkbox" id="nKusluk"><i></i></label></div>
+<div class="row"><div>Kerahat bitişi<small>Öğle vakti girince</small></div><label class="sw"><input type="checkbox" id="nBitis"><i></i></label></div>
 <button class="b" id="bil">Bildirimleri yeniden planla</button></div>
-<div class="box"><h3>Görünüm</h3><label>Yazı boyutu <input type="range" id="fs" min="16" max="32" style="min-height:40px"></label>
-<label><input type="checkbox" id="koyu" style="width:auto"> Koyu görünüm</label>
-<label>Kuşluk başlangıcı: güneşten sonra (dk) <input type="number" id="kd" value="45"></label></div>
-<div class="box"><h3>Veri</h3><div id="kaynak"></div><button class="b" id="yenile">Verileri yenile</button>
-<p>Vakitler EzanVakti hizmetinden (Diyanet verisi) alınır, cihazda saklanır ve değiştirilmez. İstiva hesabı cihazda yapılır.</p></div></section>
+<div class="card"><h3>Görünüm</h3>
+<div class="row"><div>Yazı boyutu</div><div class="seg" id="sFs"><button data-v="16">Küçük</button><button data-v="20">Orta</button><button data-v="25">Büyük</button></div></div>
+<div class="row"><div>Tema</div><div class="seg" id="sTema"><button data-v="0">Açık</button><button data-v="1">Koyu</button></div></div>
+<div class="row"><div>Kuşluk başlangıcı<small>Güneşten sonra</small></div><div class="step"><button id="kdE">−</button><b id="kdV">45</b><button id="kdA">+</button></div></div></div>
+<div class="card"><h3>Veri kaynağı</h3><div id="kaynak" style="font-size:.85em;line-height:1.5"></div></div></section>
 </main>
-<script src="engine.js"></script><script src="app.js"></script></body></html>
+<nav><button data-s="bugun" class="on"><span>🕌</span>Bugün</button><button data-s="takvim"><span>📅</span>Takvim</button><button data-s="ayar"><span>⚙️</span>Ayarlar</button></nav>
+<script src="engine.js"></script><script src="icerik.js"></script><script src="app.js"></script></body></html>
