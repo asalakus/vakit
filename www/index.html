@@ -1,0 +1,46 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vakit ve Kuşluk</title><style>
+:root{--g:#0d3b2e;--t:#1a8f8a;--k:#f6f0dc;--a:#c9a227;--l:#cfe8d5;--r:#c4472b;--tx:#13251f;--cd:#fffdf4}
+body.koyu{--k:#0b1f1a;--cd:#12302a;--tx:#eef3e8;--l:#1d4a3c}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Noto Serif',serif;background:var(--k);color:var(--tx);font-size:var(--fs,20px)}
+header{background:var(--g);color:#fff;padding:16px 20px;border-bottom:4px solid var(--a)}
+header h1{margin:0;font-size:1.1em}header small{opacity:.85;display:block;margin-top:4px}
+#saat{font-size:2em;font-weight:bold}
+nav{display:flex;background:var(--g)}nav button{flex:1;min-height:56px;font:inherit;color:#fff;background:none;border:0;border-top:3px solid transparent}
+nav button.on{border-top-color:var(--a);background:#14513f}
+main{padding:16px;max-width:1100px;margin:auto}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.c{background:var(--cd);border:2px solid var(--l);border-radius:12px;padding:14px;text-align:center}
+.c b{display:block;font-size:1.5em}.c.sira{border-color:var(--a);background:#fff4c9;color:#13251f}
+.box{background:var(--cd);border:2px solid var(--t);border-radius:14px;padding:16px;margin:16px 0}
+.bar{display:flex;height:48px;border-radius:8px;overflow:hidden;margin:12px 0;border:2px solid var(--g)}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7em;cursor:pointer}
+button.b,input,select{font:inherit;min-height:52px;padding:8px 14px;margin:4px 0;border-radius:10px;border:2px solid var(--t);background:var(--cd);color:var(--tx);width:100%}
+button.b{background:var(--g);color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--l);text-align:center}tr{cursor:pointer}
+.uy{background:#ffe9b0;color:#4a3500;padding:10px;border-radius:8px;margin:8px 0}
+</style></head><body>
+<header><h1>Vakit ve Kuşluk</h1><small id="yer">Konum seçilmedi</small><small id="tar"></small><div id="saat"></div></header>
+<nav><button data-s="bugun" class="on">Bugün</button><button data-s="takvim">Takvim</button><button data-s="ayar">Ayarlar</button></nav>
+<main>
+<section id="bugun" class="on"><div id="uyari"></div><div class="box" id="kalan"></div><div class="grid" id="vakitler"></div>
+<div class="box"><h2>Kuşluk ve istiva</h2><div id="ist"></div><div class="bar" id="bar"></div><div id="detay"></div></div></section>
+<section id="takvim"><div style="display:flex;gap:8px"><button class="b" id="onc">‹ Önceki</button><button class="b" id="snr">Sonraki ›</button></div>
+<h2 id="ay"></h2><table id="tb"></table><div class="box" id="gun"></div></section>
+<section id="ayar">
+<div class="box"><h3>Konum</h3><input id="ara" placeholder="İl ara"><select id="il"></select><select id="ilce"></select>
+<button class="b" id="indir">Seç ve vakitleri indir</button><div id="durum"></div></div>
+<div class="box"><h3>Bildirimler</h3>
+<label><input type="checkbox" id="nVakit" checked style="width:auto"> Vakit girince</label><br>
+<label><input type="checkbox" id="nIstiva" checked style="width:auto"> İstiva başlamadan 10 dk önce</label><br>
+<label><input type="checkbox" id="nKusluk" checked style="width:auto"> Kuşluk vakti başlayınca</label><br>
+<label><input type="checkbox" id="nBitis" checked style="width:auto"> Kerahat bitişi</label>
+<button class="b" id="bil">Bildirimleri yeniden planla</button></div>
+<div class="box"><h3>Görünüm</h3><label>Yazı boyutu <input type="range" id="fs" min="16" max="32" style="min-height:40px"></label>
+<label><input type="checkbox" id="koyu" style="width:auto"> Koyu görünüm</label>
+<label>Kuşluk başlangıcı: güneşten sonra (dk) <input type="number" id="kd" value="45"></label></div>
+<div class="box"><h3>Veri</h3><div id="kaynak"></div><button class="b" id="yenile">Verileri yenile</button>
+<p>Vakitler EzanVakti hizmetinden (Diyanet verisi) alınır, cihazda saklanır ve değiştirilmez. İstiva hesabı cihazda yapılır.</p></div></section>
+</main>
+<script src="engine.js"></script><script src="app.js"></script></body></html>
