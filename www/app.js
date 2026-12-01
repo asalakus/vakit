@@ -53,7 +53,7 @@ function tick(){const n=new Date();if(!V)return;
  else if(ns<c){st='ker';d='⛔ Kerahat vakti, namaz kılınmaz';s=c-ns;e='kerahat bitişine kalan';p=(ns-b)/(c-b)}
  else{st='bit';d='Bugünün kuşluk vakti geçti';s=0;e='yarın tekrar görüşmek üzere';p=1}
  kp.dataset.st=st;$('kDurum').textContent=d;$('kSayac').textContent=st==='bit'?'—':hms(s);$('kEtiket').textContent=e;$('kPb').style.width=(p*100)+'%';
- const mk=$('mk');if(mk)mk.style.left=Math.min(98,Math.max(0,(ns-a)/(c-a)*100))+'%'}
+ const mk=$('mk');if(mk){const r=(ns-a)/(c-a);mk.style.display=(r<0||r>1)?'none':'block';mk.style.left=Math.min(98,Math.max(0,r*100))+'%'}}
 function takvim(){const y=S.ay.getFullYear(),m=S.ay.getMonth(),bu=iso(new Date());$('ay').textContent=S.ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
  let h='<tr><th>Gün<th>İmsak<th>Güneş<th>Öğle<th>İkindi<th>Akşam<th>Yatsı<th>İstiva<th>Kerahat</tr>';
  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=y+'-'+P(m+1)+'-'+P(d),v=gun(k);
