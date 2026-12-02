@@ -49,7 +49,7 @@ function tick(){const n=new Date();if(!V)return;
  else{$('hAd').textContent='Yarının vakitleri';$('hSure').textContent='veri yok'}
  const a=H.kuslukBasDk*60,b=H.istivaDk*60,c=M('ogle'),kp=$('kp');let st,d,s,e;
  if(ns<a){st='bek';d='Kuşluk bekleniyor';s=a-ns;e='kuşluk vaktine kalan'}
- else if(ns<b){st='kus';d='Kuşluk vakti';s=b-ns;e='kerahata (istiva) kalan'}
+ else if(ns<b){st='kus';d='Kuşluk vakti';s=b-ns;e='kerahata kalan'}
  else if(ns<c){st='ker';d='Kerahat vakti • namaz kılınmaz';s=c-ns;e='kerahat bitişine kalan'}
  else{st='bit';d='Bugünün kuşluğu bitti';s=0;e='yarın tekrar görüşmek üzere'}
  kp.dataset.st=st;$('kDurum').textContent=d;$('kSayac').textContent=st==='bit'?'—':hms(s);$('kEtiket').textContent=e;
@@ -68,7 +68,7 @@ const mListe=t=>S.mv.filter(x=>x.tur===t);
 function maneviCiz(){const L=mListe(MI.tur);document.querySelectorAll('#mSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===MI.tur));
  if(!L.length){$('mMetin').textContent='Henüz içerik yok. Ayarlar’dan ekleyebilirsiniz.';$('mKaynak').textContent='';return}
  const d=new Date(),x=L[Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%L.length];$('mMetin').textContent=x.t;$('mKaynak').textContent=x.k?'— '+x.k:''}
-function kusCiz(){const k=iso(new Date()),y=!!S.kus[k],d0=Date.now(),b=$('kKil');b.textContent=y?'✓ Bugün kılındı (geri almak için dokunun)':'Bugün kuşluk namazını kıldım';b.classList.toggle('yap',y);
+function kusCiz(){const k=iso(new Date()),y=!!S.kus[k],d0=Date.now(),b=$('kKil');b.textContent=y?'✓ Bugün kılındı':'Bugün kuşluk namazını kıldım';b.classList.toggle('yap',y);
  let w=0,a=0,i=y?0:1;for(let q=0;q<7;q++)if(S.kus[iso(new Date(d0-q*864e5))])w++;while(S.kus[iso(new Date(d0-i*864e5))]){a++;i++}
  $('kIst').innerHTML='<span>Art arda '+a+' gün</span><span>Son 7 günde '+w+' gün</span>'}
 async function planla(sessiz){const dm=$('bilDurum'),say=m=>{if(!sessiz)dm.textContent=m};
@@ -128,11 +128,6 @@ function mvCiz(){const q=MF.q.toLocaleLowerCase('tr'),bx=$('mvL');bx.textContent
 function mvForm(x){MF.duz=x||null;$('mfT').value=x?x.tur:(MF.tur==='hepsi'?'dua':MF.tur);$('mfM').value=x?x.t:'';$('mfK').value=x?x.k:'';$('mfSil').hidden=!x;$('mfBas').textContent=x?'Kaydı düzenle':'Yeni kayıt';$('mFm').hidden=false}
 $('ilBtn').onclick=()=>pick('il','İl seçin');$('ilceBtn').onclick=()=>pick('ilce','İlçe seçin');$('shQ').oninput=shCiz;$('sh').onclick=e=>{if(e.target===$('sh'))$('sh').hidden=true};
 $('vRow').onclick=()=>{const k=$('vShelf');k.hidden=!k.hidden;$('vChev').classList.toggle('up',!k.hidden)};
-$('bTest').onclick=async()=>{const dm=$('bilDurum');if(!LN){dm.textContent='Bildirim eklentisi bulunamadı.';return}
- try{const p=await LN.requestPermissions();if(p.display!=='granted'){dm.textContent='Bildirim izni verilmemiş.';return}
-  try{await LN.createChannel({id:'vakit',name:'Namaz vakitleri',importance:4,visibility:1,vibration:true})}catch(e){}
-  await LN.schedule({notifications:[{id:9999,title:'Test bildirimi',body:'Bildirimler çalışıyor ✓',channelId:'vakit',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});
-  dm.textContent='5 saniye içinde bildirim gelmeli. Uygulamayı kapatabilirsiniz.'}catch(e){dm.textContent='Hata: '+(e.message||e)}};
 $('mvAc').onclick=mvAc;$('mvGeri').onclick=mvKapat;$('mvYeni').onclick=()=>mvForm(null);$('mvQ').oninput=e=>{MF.q=e.target.value;mvCiz()};
 document.querySelectorAll('#mvSeg button').forEach(b=>b.onclick=()=>{MF.tur=b.dataset.v;document.querySelectorAll('#mvSeg button').forEach(x=>x.classList.toggle('on',x===b));mvCiz()});
 $('mfIp').onclick=()=>$('mFm').hidden=true;
